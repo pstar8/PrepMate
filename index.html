@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrepMate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+<div class="bg-blob bg-blob-1"></div>
+<div class="bg-blob bg-blob-2"></div>
+<div class="bg-blob bg-blob-3"></div>
+
+<nav>
+  <a href="#" class="nav-logo">Prep<span>Mate</span></a>
+  <span class="nav-pill">Interview Prep</span>
+</nav>
+
+<main>
+  <p class="hero-eyebrow">Speak freely. Improve honestly.</p>
+  <h1 class="hero-title">Your practice,<br><em>analyzed</em></h1>
+  <p class="hero-sub">Record a mock answer. Get honest feedback on filler words, clarity, and delivery — before it counts.</p>
+
+  <div class="recorder-card" id="recorderCard">
+    <div class="mic-btn-wrap">
+      <div class="mic-ring ring-1"></div>
+      <div class="mic-ring ring-2"></div>
+      <div class="mic-ring ring-3"></div>
+      <button class="mic-btn" id="micBtn" type="button" title="Toggle recording" onclick="toggleRecording()">
+        <!-- Mic icon -->
+        <svg id="micIcon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 1a4 4 0 0 1 4 4v6a4 4 0 0 1-8 0V5a4 4 0 0 1 4-4zm-1 17.93A8.001 8.001 0 0 1 4 11H6a6 6 0 0 0 12 0h2a8.001 8.001 0 0 1-7 7.93V21H16v2H8v-2h3v-2.07z"/>
+        </svg>
+        <!-- Stop icon (hidden by default) -->
+        <svg class="stop-icon" id="stopIcon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="display:none">
+          <path d="M6 6h12v12H6z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="waveform" id="waveform">
+      <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+      <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+      <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+      <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+    </div>
+
+    <div class="timer" id="timer">0:00</div>
+
+    <p class="status-text" id="statusText">Tap to start recording</p>
+
+    <div class="processing-wrap" id="processingWrap">
+      <div class="spinner"></div>
+      <p class="processing-label">Transcribing & analyzing...</p>
+    </div>
+
+    <div class="error-msg" id="errorMsg"></div>
+  </div>
+
+  <div class="feedback-wrap" id="feedbackWrap">
+    <div class="feedback-card">
+      <div class="feedback-header">
+        <div class="feedback-header-left">
+          <div class="feedback-dot"></div>
+          <span class="feedback-title">Feedback Report</span>
+        </div>
+        <span class="feedback-badge" id="feedbackTimestamp"></span>
+      </div>
+      <div class="feedback-body">
+        <div class="feedback-content" id="feedbackContent"></div>
+        <div class="transcript-chip" id="transcriptChip" style="display:none">
+          <p class="transcript-label">Your response</p>
+          <p class="transcript-text" id="transcriptText"></p>
+        </div>
+      </div>
+    </div>
+    <button class="new-session-btn" onclick="resetSession()">+ Start a new session</button>
+  </div>
+</main>
+
+<footer>
+  <p class="footer-text">
+    Created by <a href="#" target="_blank">Ifeoluwa Adeniyi</a>
+    <span class="footer-divider">·</span>
+    Powered by Whisper & Claude
+  </p>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
