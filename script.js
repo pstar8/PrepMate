@@ -1,4 +1,4 @@
-const WEBHOOK_URL = 'https://royaldara.app.n8n.cloud/webhook/interview-file-upload';
+const WEBHOOK_URL = 'http://34.133.204.164.nip.io:5678/webhook/interview-file-upload';
 
   let mediaRecorder = null;
   let audioChunks = [];
@@ -107,8 +107,8 @@ const WEBHOOK_URL = 'https://royaldara.app.n8n.cloud/webhook/interview-file-uplo
   function renderFeedback(data) {
     processingWrap.classList.remove('visible');
 
-    const report = data.report || data.Feedback || JSON.stringify(data, null, 2);
-    const transcript = data.Transcript || data.transcript || '';
+    const report = data.Feedback || JSON.stringify(data, null, 2);
+    const transcript = data.report || data.Transcript || data.transcript || '';
 
     feedbackContent.innerHTML = formatMarkdown(report);
 
