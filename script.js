@@ -1,4 +1,4 @@
-const WEBHOOK_URL = 'http://34.133.204.164.nip.io:5678/webhook/interview-file-upload';
+const WEBHOOK_URL = 'https://soil-sensitive-yours-argued.trycloudflare.com/webhook/interview-file-upload';
 
   let mediaRecorder = null;
   let audioChunks = [];
